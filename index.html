@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCA - Ocean Clean Again | Cleantech de Logística Reversa</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            900: '#002B49', // Azul profundo
+                            800: '#004370',
+                            600: '#0077C0', // Azul médio
+                            400: '#00A9E0', // Azul claro/Ciano
+                            200: '#E0F4FF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Efeitos customizados */
+        .glass-nav {
+            background: rgba(0, 43, 73, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* O fundo agora é o vídeo com um overlay, não mais imagem fixa no CSS */
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0, 43, 73, 0.95), rgba(0, 43, 73, 0.7));
+        }
+
+        .blob-shape {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: morph 8s ease-in-out infinite;
+        }
+        @keyframes morph {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-slate-50 overflow-x-hidden">
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+             <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <i data-lucide="waves" class="text-ocean-400 h-8 w-8"></i>
+                    <span class="text-white font-bold text-2xl tracking-wider">OCA</span>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-200 hover:text-ocean-400 transition-colors font-medium">Início</a>
+                    <a href="#sobre" class="text-gray-200 hover:text-ocean-400 transition-colors font-medium">Sobre a Empresa</a>
+                    <a href="#problema" class="text-gray-200 hover:text-ocean-400 transition-colors font-medium">O Problema</a>
+                    <a href="#objetivos" class="text-gray-200 hover:text-ocean-400 transition-colors font-medium">Solução & Objetivos</a>
+                    <a href="#equipe" class="text-gray-200 hover:text-ocean-400 transition-colors font-medium">Equipe</a>
+                </div>
+
+                <!-- Botão Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-ocean-400 focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ocean-900 border-t border-ocean-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#inicio" class="text-gray-200 hover:bg-ocean-800 px-3 py-2 rounded-md font-medium">Início</a>
+                <a href="#sobre" class="text-gray-200 hover:bg-ocean-800 px-3 py-2 rounded-md font-medium">Sobre</a>
+                <a href="#problema" class="text-gray-200 hover:bg-ocean-800 px-3 py-2 rounded-md font-medium">Problema</a>
+                <a href="#objetivos" class="text-gray-200 hover:bg-ocean-800 px-3 py-2 rounded-md font-medium">Solução</a>
+                <a href="#equipe" class="text-gray-200 hover:bg-ocean-800 px-3 py-2 rounded-md font-medium">Equipe</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. PÁGINA INICIAL (Hero Section com Vídeo) -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        
+        <!-- Vídeo de Fundo -->
+        <!-- DICA: Para colocar o seu próprio vídeo, troque o link no "src" abaixo pelo caminho do seu arquivo de vídeo local, ex: src="meu-video.mp4" -->
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Overlay Escuro sobre o vídeo para os textos ficarem legíveis -->
+        <div class="absolute inset-0 hero-overlay z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between relative z-10">
+            
+            <!-- Textos com animação surgindo da esquerda -->
+            <div class="md:w-1/2 text-center md:text-left pt-10 md:pt-0" data-aos="fade-right" data-aos-duration="1000">
+                <span class="text-ocean-400 font-semibold tracking-wider uppercase text-sm mb-4 block">Ocean Clean Again</span>
+                <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight mb-6">
+                    Escolha o futuro que você quer nadar!
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl">
+                    Somos uma <strong>Cleantech</strong> especializada em inteligência e auditoria de logística reversa para a indústria de alimentos e bebidas. Dados auditáveis que transformam o discurso ecológico em impacto real.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#objetivos" class="bg-ocean-400 hover:bg-ocean-600 text-white font-semibold py-3 px-8 rounded-full transition-all shadow-lg shadow-ocean-400/30 flex items-center justify-center gap-2">
+                        Conheça a Solução
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Imagem e efeitos com animação surgindo da direita -->
+            
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SOBRE O PROJETO/EMPRESA -->
+    <section id="sobre" class="py-20 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tecnologia B2B" class="rounded-2xl shadow-lg w-full object-cover h-80" onerror="this.src='https://via.placeholder.com/800x600?text=Imagem+da+Empresa'">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="info" class="text-ocean-600 w-6 h-6"></i>
+                        <h2 class="text-3xl font-bold text-ocean-900">Sobre a OCA</h2>
+                    </div>
+                    <h3 class="text-xl font-medium text-ocean-600 mb-4">Tecnologia contra a "Maquiagem Verde"</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        A OCA nasceu de uma necessidade urgente: o abismo entre as promessas sustentáveis das grandes corporações e a realidade das nossas praias. Somos uma empresa de tecnologia e auditoria ambiental focada em <strong>soluções B2B (Business-to-Business)</strong>.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Atuamos como o elo de inteligência e comprovação entre a indústria de alimentos/bebidas e a legislação (como a PNRS - Política Nacional de Resíduos Sólidos). Fornecemos a infraestrutura tecnológica para que o descarte correto não seja apenas uma meta no papel, mas uma realidade auditável.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="bg-ocean-50 p-4 rounded-xl border border-ocean-100" data-aos="zoom-in" data-aos-delay="100">
+                            <i data-lucide="building-2" class="text-ocean-600 w-8 h-8 mb-2"></i>
+                            <h4 class="font-bold text-ocean-900">Foco Corporativo</h4>
+                            <p class="text-sm text-gray-600">Gigantes do setor de alimentos e bebidas.</p>
+                        </div>
+                        <div class="bg-ocean-50 p-4 rounded-xl border border-ocean-100" data-aos="zoom-in" data-aos-delay="200">
+                            <i data-lucide="leaf" class="text-ocean-600 w-8 h-8 mb-2"></i>
+                            <h4 class="font-bold text-ocean-900">Impacto Real</h4>
+                            <p class="text-sm text-gray-600">Mitigação do passivo ecológico nas zonas costeiras.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PROBLEMA DE PESQUISA -->
+    <section id="problema" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-ocean-600 font-semibold tracking-wider uppercase text-sm">O Cenário Atual</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-ocean-900 mt-2 mb-4">Por que o mercado precisa da OCA?</h2>
+                <p class="text-gray-600">Identificamos falhas críticas no processo de logística reversa que resultam em danos ambientais severos e riscos corporativos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-500 transition-colors">
+                        <i data-lucide="trash-2" class="text-red-500 w-7 h-7 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">O "Outdoor Negativo"</h3>
+                    <p class="text-gray-600 text-sm">70% do lixo nas praias é plástico. Embalagens na natureza associam grandes marcas à negligência, gerando crises severas de imagem.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-orange-500 transition-colors">
+                        <i data-lucide="scale" class="text-orange-500 w-7 h-7 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">A Lei PNRS</h3>
+                    <p class="text-gray-600 text-sm">O descumprimento da Política Nacional de Resíduos Sólidos gera multas milionárias e perda de licenças de operação para a indústria.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-ocean-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-ocean-600 transition-colors">
+                        <i data-lucide="alert-triangle" class="text-ocean-600 w-7 h-7 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Greenwashing</h3>
+                    <p class="text-gray-600 text-sm">A compra de "selos de papel" sem rastreabilidade mascara o problema. Empresas investem mais no marketing verde do que na execução.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-purple-500 transition-colors">
+                        <i data-lucide="link-2-off" class="text-purple-500 w-7 h-7 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Gargalo Logístico</h3>
+                    <p class="text-gray-600 text-sm">Empresas esbarram em altos custos operacionais, incerteza de retornos e falta de controle sobre empresas terceirizadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OBJETIVOS E SOLUÇÃO -->
+    <section id="objetivos" class="py-20 bg-ocean-900 text-white relative overflow-hidden">
+        <!-- Background Elements -->
+         <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+            <source src="fundo.mp4" type="video/mp4" style="opacity:0.1">
+        </video>    
+        <div class="absolute inset-0 bg-black opacity-60 z-10"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-ocean-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50 translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-ocean-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 -translate-x-1/2 translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-ocean-400 font-semibold tracking-wider uppercase text-sm">Nossa Solução</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Rastreabilidade Inquestionável</h2>
+                <p class="text-ocean-200">Abandonamos os selos de papel. Fornecemos plataformas e relatórios com dados reais, unindo a força de ONGs à precisão da tecnologia de ponta.</p>
+            </div>
+
+            <div class="bg-ocean-800 rounded-2xl border border-ocean-600 p-2 md:p-6 shadow-2xl">
+                
+                <div class="flex flex-col lg:flex-row gap-8 items-center">
+                    
+                    <!-- Lado Esquerdo -->
+                    <div class="w-full lg:w-1/2 space-y-6 p-4" data-aos="fade-right">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-ocean-700 p-3 rounded-lg text-ocean-400 shrink-0">
+                                <i data-lucide="camera" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Evidências Fotográficas e Vídeos</h4>
+                                <p class="text-ocean-200 text-sm">Registros em tempo real do volume coletado (plástico/alumínio) atrelados a metadados inalteráveis.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-ocean-700 p-3 rounded-lg text-ocean-400 shrink-0">
+                                <i data-lucide="map" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Rastreamento de Rotas (GPS/IoT)</h4>
+                                <p class="text-ocean-200 text-sm">Mapeamento exato de onde o resíduo saiu e para qual central de triagem ou recicladora foi destinado.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-ocean-700 p-3 rounded-lg text-ocean-400 shrink-0">
+                                <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Relatórios Auditáveis (Compliance Legal)</h4>
+                                <p class="text-ocean-200 text-sm">Geração automática de documentação rigorosa com as bases reais necessárias para comprovar adequação à legislação perante os órgãos públicos.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-ocean-700 p-3 rounded-lg text-ocean-400 shrink-0">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Conexão com ONGs (Ex: EcoSurf)</h4>
+                                <p class="text-ocean-200 text-sm">Intermediamos parcerias com cooperativas e ONGs especializadas em limpeza costeira, gerando impacto social local.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lado Direito: "Mockup" do Dashboard -->
+                    <div class="w-full lg:w-1/2 bg-ocean-900 rounded-xl overflow-hidden border border-ocean-700 shadow-inner" data-aos="fade-left">
+                        <div class="bg-ocean-950 px-4 py-3 flex items-center justify-between border-b border-ocean-800">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <span class="text-xs text-ocean-400 font-mono">OCA Tracker - Dashboard do Cliente</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <div>
+                                    <h5 class="text-white font-bold">Relatório Mensal: Nestlé / Coca-Cola</h5>
+                                    <p class="text-xs text-green-400 font-mono">Status: Em Conformidade PNRS</p>
+                                </div>
+                                <button class="bg-ocean-600 hover:bg-ocean-500 text-xs py-1 px-3 rounded text-white flex gap-1 items-center">
+                                    <i data-lucide="download" class="w-3 h-3"></i> PDF Auditável
+                                </button>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-ocean-800 p-3 rounded border border-ocean-700">
+                                    <span class="text-xs text-ocean-300 block mb-1">Volume Coletado (Baixada Santista)</span>
+                                    <span class="text-2xl font-bold text-white">4.2<span class="text-sm font-normal text-ocean-400"> Ton</span></span>
+                                </div>
+                                <div class="bg-ocean-800 p-3 rounded border border-ocean-700">
+                                    <span class="text-xs text-ocean-300 block mb-1">Certificação Emitida</span>
+                                    <span class="text-xl font-bold text-white flex items-center gap-1"><i data-lucide="check-circle" class="text-green-400 w-5 h-5"></i> Válida</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-ocean-950 rounded p-3 relative h-40 overflow-hidden group">
+                                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mapa rotas" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity">
+                                
+                                <div class="relative z-10 flex flex-col h-full justify-between">
+                                    <div class="flex justify-between">
+                                        <span class="bg-black/60 px-2 py-1 rounded text-[10px] text-white backdrop-blur border border-ocean-600/50 flex gap-1 items-center">
+                                            <i data-lucide="map-pin" class="w-3 h-3 text-red-400"></i> Ponto de Coleta: Praia Grande
+                                        </span>
+                                    </div>
+                                    <div class="flex items-end justify-between">
+                                        <div class="bg-black/80 p-2 rounded border border-ocean-700 backdrop-blur w-3/4">
+                                            <div class="flex gap-2">
+                                                <div class="w-12 h-12 bg-gray-700 rounded overflow-hidden">
+                                                    <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Evidência" class="w-full h-full object-cover">
+                                                </div>
+                                                <div>
+                                                    <p class="text-[10px] text-ocean-200">ID Lote: #BR-SP-8821</p>
+                                                    <p class="text-[10px] text-white flex items-center gap-1 mt-1"><i data-lucide="camera" class="w-3 h-3 text-green-400"></i> Foto Validada</p>
+                                                    <p class="text-[9px] text-gray-400 font-mono mt-0.5">GPS: -24.0082, -46.4132</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center" data-aos="zoom-in">
+                <h3 class="text-xl font-bold mb-2">Objetivo Geral do Projeto</h3>
+                <p class="text-ocean-100 max-w-4xl mx-auto italic">
+                    "Verificar a viabilidade da implementação da logística reversa na Baixada Santista, em empresas privatizadas e parcerias com ONGs, identificando impactos ambientais, benefícios e entregando dados inquestionáveis que protejam a imagem corporativa."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. EQUIPE -->
+    <section id="equipe" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-ocean-600 font-semibold tracking-wider uppercase text-sm">Quem Faz Acontecer</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-ocean-900 mt-2 mb-4">Nossa Equipe</h2>
+                <p class="text-gray-600">Alunos do curso Técnico em Administração (ETEC Adolpho Berezin), guiados pela inovação e pela sustentabilidade.</p>
+            </div>
+
+            <!-- Grid da Equipe -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                
+                <!-- Integrante 1 -->
+                <div class="text-center group" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-ocean-100 mb-4 group-hover:border-ocean-400 transition-colors shadow-lg">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Guilherme&backgroundColor=e0f4ff" alt="Guilherme de Souza Teixeira" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-sm md:text-base">Guilherme de Souza Teixeira</h3>
+                    <p class="text-xs text-ocean-600 mt-1">Integrante</p>
+                </div>
+
+                <!-- Integrante 2 -->
+                <div class="text-center group" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-ocean-100 mb-4 group-hover:border-ocean-400 transition-colors shadow-lg">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mariana&backgroundColor=e0f4ff" alt="Mariana Stylianos A. da Cruz" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-sm md:text-base">Mariana Stylianos A. da Cruz</h3>
+                    <p class="text-xs text-ocean-600 mt-1">Integrante</p>
+                </div>
+
+                <!-- Integrante 3 -->
+                <div class="text-center group" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-ocean-100 mb-4 group-hover:border-ocean-400 transition-colors shadow-lg">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Miel&backgroundColor=e0f4ff" alt="Miel Ashley Thais Rivero Martinez" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-sm md:text-base">Miel Ashley Thais R. Martinez</h3>
+                    <p class="text-xs text-ocean-600 mt-1">Integrante</p>
+                </div>
+
+                <!-- Integrante 4 -->
+                <div class="text-center group" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-ocean-100 mb-4 group-hover:border-ocean-400 transition-colors shadow-lg">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Otavio&backgroundColor=e0f4ff" alt="Otávio Santos Pasin" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-sm md:text-base">Otávio Santos Pasin</h3>
+                    <p class="text-xs text-ocean-600 mt-1">Integrante</p>
+                </div>
+
+                <!-- Integrante 5 -->
+                <div class="text-center group" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-ocean-100 mb-4 group-hover:border-ocean-400 transition-colors shadow-lg">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Vinicius&backgroundColor=e0f4ff" alt="Vinicius Lopes Benetton" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-sm md:text-base">Vinicius Lopes Benetton</h3>
+                    <p class="text-xs text-ocean-600 mt-1">Integrante</p>
+                </div>
+
+            </div>
+            
+            <div class="mt-12 bg-gray-50 p-6 rounded-xl border border-gray-200 text-center" data-aos="fade-up">
+                <p class="text-sm text-gray-500">
+                    <strong>Orientadores:</strong> Prof. Marcelo Hipólito de Moura e Profa. Renata da Ressurreição Chiarion<br>
+                    Trabalho de Conclusão de Curso - ETEC Adolpho Berezin (Técnico em Administração)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-ocean-950 pt-16 pb-8 border-t border-ocean-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <i data-lucide="waves" class="text-ocean-400 h-8 w-8"></i>
+                        <span class="text-black font-bold text-2xl tracking-wider">OCA</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Ocean Clean Again. Tecnologia e inteligência a favor dos oceanos e da conformidade legal das empresas.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-black font-bold mb-6">Navegação</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-ocean-400 transition text-sm">Início</a></li>
+                        <li><a href="#sobre" class="text-gray-400 hover:text-ocean-400 transition text-sm">Sobre o Projeto</a></li>
+                        <li><a href="#problema" class="text-gray-400 hover:text-ocean-400 transition text-sm">Problema de Pesquisa</a></li>
+                        <li><a href="#objetivos" class="text-gray-400 hover:text-ocean-400 transition text-sm">Solução (Dashboard e Evidências)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-black font-bold mb-6">Contato / TCC</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-ocean-400"></i> Baixada Santista, SP - Brasil</li>
+                        <li class="flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4 text-ocean-400"></i> ETEC Adolpho Berezin</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-ocean-400"></i> contato@projetooca.com.br (Fictício)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-ocean-800 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2024 OCA - Ocean Clean Again. Projeto Acadêmico. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts AOS e Lucide -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+ <!-- Scripts AOS e Lucide -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    lucide.createIcons();
+
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('shadow-lg', window.scrollY > 20);
+    });
+
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const offset = 80; // altura da navbar
+        window.scrollTo({
+            top: el.getBoundingClientRect().top + window.scrollY - offset,
+            behavior: 'smooth'
+        });
+        menu.classList.add('hidden');
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const id = this.getAttribute('href').substring(1);
+            if (id) scrollToSection(id);
+        });
+    });
+</script>
+</body>
+</html>
